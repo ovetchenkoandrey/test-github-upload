@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Управление сотрудниками</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Управление сотрудниками</h1>
+    </header>
+
+    <div class="layout">
+      <!-- Форма -->
+      <aside class="form-panel">
+        <h2 id="form-title">Добавить сотрудника</h2>
+        <form id="employee-form">
+          <input type="hidden" id="edit-id">
+
+          <div class="form-row">
+            <div class="field">
+              <label>Имя *</label>
+              <input type="text" id="first_name" placeholder="Иван" required>
+            </div>
+            <div class="field">
+              <label>Фамилия *</label>
+              <input type="text" id="last_name" placeholder="Иванов" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Должность *</label>
+            <input type="text" id="position" placeholder="Разработчик" required>
+          </div>
+
+          <div class="field">
+            <label>Отдел *</label>
+            <select id="department" required>
+              <option value="">— выберите —</option>
+              <option>Разработка</option>
+              <option>Дизайн</option>
+              <option>Маркетинг</option>
+              <option>HR</option>
+              <option>Финансы</option>
+              <option>Продажи</option>
+              <option>Поддержка</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Email *</label>
+            <input type="email" id="email" placeholder="ivan@company.ru" required>
+          </div>
+
+          <div class="field">
+            <label>Телефон</label>
+            <input type="tel" id="phone" placeholder="+7 (999) 000-00-00">
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>Дата найма *</label>
+              <input type="date" id="hire_date" required>
+            </div>
+            <div class="field">
+              <label>Зарплата (₽) *</label>
+              <input type="number" id="salary" placeholder="80000" min="0" required>
+            </div>
+          </div>
+
+          <div id="form-error" class="error-msg" style="display:none"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Добавить</button>
+            <button type="button" class="btn btn-secondary" id="cancel-btn" style="display:none" onclick="cancelEdit()">Отмена</button>
+          </div>
+        </form>
+      </aside>
+
+      <!-- Таблица -->
+      <main class="table-panel">
+        <div class="table-header">
+          <h2>Список сотрудников</h2>
+          <span class="counter" id="counter">0 сотрудников</span>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="search" placeholder="Поиск по имени, должности или отделу...">
+        </div>
+
+        <div class="table-wrap">
+          <table id="employees-table">
+            <thead>
+              <tr>
+                <th>Сотрудник</th>
+                <th>Должность / Отдел</th>
+                <th>Контакты</th>
+                <th>Дата найма</th>
+                <th>Зарплата</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <tr>
+                <td colspan="6" class="empty-state">Загрузка...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
